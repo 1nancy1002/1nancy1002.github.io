@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE UPSIDE DOWN // 我的个人世界</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* SPA: 默认隐藏所有页，由路由脚本显示当前页 */
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Intro gate: click to enter this world -->
+  <div class="intro-gate" id="introGate" title="点击进入">
+    <div class="gate-scene" aria-hidden="true"></div>
+    <a class="gate-story-link" href="#p-story" title="先读前情提要">
+      <span class="gate-story-icon">i</span>
+      <span class="gate-story-label">前情提要</span>
+      <span class="gate-story-en">READ FIRST</span>
+    </a>
+    <div class="gate-vignette" aria-hidden="true"></div>
+    <div class="gate-content">
+      <p class="gate-kicker">HAWKINS, INDIANA &nbsp;·&nbsp; 1983</p>
+      <h2 class="gate-title">WELCOME TO<br/>THE UPSIDE DOWN</h2>
+      <p class="gate-desc">四个骑车的孩子，一条通往霍金斯的路。<br/>推开门，进入这个世界。</p>
+      <button class="gate-enter" id="gateEnter" type="button">
+        <span class="gate-enter-label">点击进入世界</span>
+        <span class="gate-enter-arrow">&#8594;</span>
+      </button>
+      <p class="gate-tip">或点击屏幕任意位置</p>
+    </div>
+  </div>
+
+  <!-- Atmosphere -->
+  <canvas id="particles"></canvas>
+  <div class="bg-glow"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-scanlines"></div>
+  <div class="vignette"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#p-home" class="logo">STRANGER<span class="logo-sub">ENTER THE UPSIDE DOWN</span></a>
+      <button class="nav-toggle" aria-label="菜单">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="#p-home" data-nav="home">首页</a></li>
+        <li><a href="#p-about" data-nav="about">关于我</a></li>
+        <li><a href="#p-projects" data-nav="projects">作品</a></li>
+        <li><a href="#p-timeline" data-nav="timeline">时间线</a></li>
+        <li><a href="#p-contact" data-nav="contact">联系</a></li>
+        <li><a href="#p-story" data-nav="story">前情提要</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="app">
+    <!-- ===== PAGE: home ===== -->
+    <section class="page" id="p-home" data-page="home">
+<!-- HERO -->
+    <section class="hero">
+      <div class="hero-vines">
+        <svg class="v-left" viewBox="0 0 200 700" fill="none" stroke="#e50914" stroke-width="1.5">
+          <path d="M20 700 C40 560, 10 480, 70 380 C110 310, 60 240, 120 140 C140 100, 130 60, 160 20" opacity=".45"/>
+          <path d="M70 380 C110 360, 140 330, 185 295" opacity=".3"/>
+          <path d="M120 140 C80 120, 60 90, 35 55" opacity=".28"/>
+          <circle cx="185" cy="295" r="3" fill="#e50914" opacity=".6"/>
+          <circle cx="35" cy="55" r="2.5" fill="#e50914" opacity=".5"/>
+        </svg>
+        <svg class="v-right" viewBox="0 0 200 700" fill="none" stroke="#e50914" stroke-width="1.5">
+          <path d="M20 700 C40 560, 10 480, 70 380 C110 310, 60 240, 120 140 C140 100, 130 60, 160 20" opacity=".45"/>
+          <path d="M70 380 C110 360, 140 330, 185 295" opacity=".3"/>
+          <path d="M120 140 C80 120, 60 90, 35 55" opacity=".28"/>
+          <circle cx="185" cy="295" r="3" fill="#e50914" opacity=".6"/>
+        </svg>
+      </div>
+
+      <div class="container">
+        <p class="hero-signal"><span class="signal-dot"></span> INCOMING SIGNAL &nbsp;·&nbsp; HAWKINS, INDIANA &nbsp;·&nbsp; 1983</p>
+        <a class="hero-story-link" href="#p-story">第一次来？先看 <strong>前情提要</strong> <span class="arrow">&#8594;</span></a>
+        <h1 class="hero-title title-3d">THE UPSIDE DOWN</h1>
+        <p class="hero-year">// &nbsp; 欢迎来到我的世界 &nbsp; //</p>
+        <p class="hero-sub" data-type="你好，欢迎来到颠倒世界。这里藏着我的作品与故事……" data-speed="65"></p>
+        <div class="hero-enter">
+          <a href="#portal" class="btn">ENTER THE PORTAL <span class="arrow">&#8594;</span></a>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span class="scroll-hint">Scroll to explore</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ALPHABET LIGHTS -->
+    <section class="section alphabet-section" id="portal">
+      <div class="container">
+        <p class="eyebrow reveal">LIGHT IT UP / 点亮字母</p>
+        <h2 class="section-title reveal">SAY SOMETHING</h2>
+        <p class="section-desc reveal">像电影里那样，点击字母，让灯亮起来。试试拼出你想说的话。</p>
+
+        <div class="alphabet-wrap reveal" id="alphabetWrap">
+          <img src="assets/images/alphabet-lights.jpg" alt="Stranger Things alphabet string lights" />
+          <!-- row 1: A-H -->
+          <button class="alpha-key" data-letter="A" style="left:22.7%;top:45%;" aria-label="点亮 A"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="B" style="left:33.3%;top:45%;" aria-label="点亮 B"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="C" style="left:42.6%;top:45%;" aria-label="点亮 C"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="D" style="left:51.4%;top:45%;" aria-label="点亮 D"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="E" style="left:60.2%;top:45%;" aria-label="点亮 E"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="F" style="left:69%;top:45%;" aria-label="点亮 F"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="G" style="left:78.7%;top:45%;" aria-label="点亮 G"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="H" style="left:87.8%;top:45%;" aria-label="点亮 H"><span class="bulb-on"></span><span class="halo"></span></button>
+          <!-- row 2: I-Q -->
+          <button class="alpha-key" data-letter="I" style="left:16.7%;top:63%;" aria-label="点亮 I"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="J" style="left:27.3%;top:63%;" aria-label="点亮 J"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="K" style="left:37.5%;top:63%;" aria-label="点亮 K"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="L" style="left:47.2%;top:63%;" aria-label="点亮 L"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="M" style="left:57.4%;top:63%;" aria-label="点亮 M"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="N" style="left:68.5%;top:63%;" aria-label="点亮 N"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="O" style="left:78.2%;top:63%;" aria-label="点亮 O"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="P" style="left:86.1%;top:63%;" aria-label="点亮 P"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="Q" style="left:94%;top:63%;" aria-label="点亮 Q"><span class="bulb-on"></span><span class="halo"></span></button>
+          <!-- row 3: R-Z -->
+          <button class="alpha-key" data-letter="R" style="left:15.3%;top:83.6%;" aria-label="点亮 R"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="S" style="left:26.4%;top:83.6%;" aria-label="点亮 S"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="T" style="left:37%;top:83.6%;" aria-label="点亮 T"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="U" style="left:46.8%;top:83.6%;" aria-label="点亮 U"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="V" style="left:55.6%;top:83.6%;" aria-label="点亮 V"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="W" style="left:65.3%;top:83.6%;" aria-label="点亮 W"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="X" style="left:74.1%;top:83.6%;" aria-label="点亮 X"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="Y" style="left:82.9%;top:83.6%;" aria-label="点亮 Y"><span class="bulb-on"></span><span class="halo"></span></button>
+          <button class="alpha-key" data-letter="Z" style="left:91.2%;top:83.6%;" aria-label="点亮 Z"><span class="bulb-on"></span><span class="halo"></span></button>
+        </div>
+
+        <div class="alpha-controls">
+          <span class="alpha-msg" id="alphaMsg" data-base="已点亮的字母：">已点亮的字母：</span>
+          <button class="btn" id="alphaReset">全部熄灭 ✕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTALS -->
+    <section class="section" id="paths">
+      <div class="container">
+        <p class="eyebrow reveal">CHOOSE YOUR PATH / 选择你的传送门</p>
+        <h2 class="section-title reveal">WHERE TO?</h2>
+        <p class="section-desc reveal">四个入口，通向这个颠倒世界的不同角落。点进去看看。</p>
+        <div class="portal-grid">
+          <a href="#p-about" class="portal-card reveal" data-num="01">
+            <span class="portal-icon">&#9673;</span>
+            <h3>关于我 / About</h3>
+            <p>我是谁，做过什么，擅长什么——从真实世界进入颠倒世界的自我介绍。</p>
+          </a>
+          <a href="#p-projects" class="portal-card reveal" data-num="02">
+            <span class="portal-icon">&#9635;</span>
+            <h3>作品 / Projects</h3>
+            <p>精选项目与实验，每一个都是一次通往新世界的传送门。</p>
+          </a>
+          <a href="#p-timeline" class="portal-card reveal" data-num="03">
+            <span class="portal-icon">&#9651;</span>
+            <h3>时间线 / Timeline</h3>
+            <p>从 1983 到现在的旅程，记录那些关键节点与隐藏彩蛋。</p>
+          </a>
+          <a href="#p-contact" class="portal-card reveal" data-num="04">
+            <span class="portal-icon">&#9670;</span>
+            <h3>联系 / Contact</h3>
+            <p>捕捉到信号？想建立连接？从这里向我发送一条消息。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    </section>
+
+    <!-- ===== PAGE: about ===== -->
+    <section class="page" id="p-about" data-page="about">
+<section class="section">
+      <div class="container">
+        <p class="eyebrow reveal">SUBJECT FILE / 人物档案</p>
+        <h2 class="section-title reveal">ABOUT ME</h2>
+        <p class="section-desc reveal">档案编号 012 · 记录一个热爱创造的人 · 位于现实与想象的交界处。</p>
+
+        <!-- Scene showcase: warm friendship theme (replaces missing poster) -->
+        <div class="scene-showcase reveal">
+          <div class="scene-frame">
+            <img src="assets/images/about-scene.jpg" alt="Stranger Things — a scene about friendship" />
+            <span class="scene-caption">"FRIENDS DON'T LIE" &nbsp;·&nbsp; HAWKINS, INDIANA</span>
+          </div>
+          <div class="scene-story">
+            <p class="scene-eyebrow">// INSPIRED BY STRANGER THINGS</p>
+            <h3 class="scene-title">关于友情，还有那份永不消退的好奇心</h3>
+            <p>有一些故事，打动我们的从来不是怪物，而是那群愿意为彼此挺身而出的孩子。他们骑着自行车穿过霍金斯的小路，用对讲机传递消息，在黑暗里从没松开过彼此的手。</p>
+            <p>我相信，真正让我们着迷的，是这份 <strong>好奇心与伙伴间的羁绊</strong>——它让平凡小镇里的少年，也能成为自己世界里的英雄。</p>
+            <p class="scene-quote">"Friends don't lie."</p>
+            <p>这也是我想建造这个网站的原因：<strong>记录热爱，存放好奇，和有趣的人分享脑子里的奇思妙想。</strong></p>
+            <p class="scene-sign">— 一个被这个故事打动的人</p>
+          </div>
+        </div>
+
+        <!-- Identity card: redesigned self-introduction (no repeated poster) -->
+        <div class="identity-card reveal">
+          <div class="id-topbar">
+            <div class="id-tags">
+              <span class="id-tag">SUBJECT&nbsp;#011</span>
+              <span class="id-tag id-tag-live"><span class="signal-dot"></span> STATUS&nbsp;:&nbsp;ALIVE</span>
+              <span class="id-tag">CLASS&nbsp;:&nbsp;CREATOR</span>
+            </div>
+            <span class="id-barcode" aria-hidden="true"></span>
+          </div>
+
+          <div class="id-body">
+            <div class="id-intro">
+              <p class="id-kicker">// PERSONAL FILE · 自我介绍</p>
+              <h2 class="title-3d id-name">你好，我是 <span class="id-name-plain">一颗平平无奇的红豆</span></h2>
+              <p>我是一个对世界保持好奇的 <strong>创造者 / 开发者 / 设计爱好者</strong>。喜欢把想法变成真实存在的东西——网页、应用、故事，或者某个说不清的小实验。</p>
+              <p>就像《怪奇物语》里那群孩子一样，我相信 <strong>好奇心是最强大的超能力</strong>。这个网站就是我的颠倒世界：一个用来存放作品、记录成长、分享有趣念头的地方。</p>
+              <p class="id-coord">&#9678; 当前坐标：某个屏幕前 &nbsp;·&nbsp; 正在接收来自宇宙的信号。</p>
+            </div>
+
+            <div class="id-profile">
+              <div class="id-field"><span class="id-key">NAME</span><span class="id-val">一颗平平无奇的红豆</span></div>
+              <div class="id-field"><span class="id-key">ROLE</span><span class="id-val">开发者 / 设计爱好者</span></div>
+              <div class="id-field"><span class="id-key">LOCATION</span><span class="id-val">现实 ↔ 颠倒世界</span></div>
+              <div class="id-field"><span class="id-key">SIGNAL</span><span class="id-val id-val-live">● 稳定接收中</span></div>
+              <div class="id-stamp">FILE 012<br />CLEARED</div>
+            </div>
+          </div>
+
+          <div class="skills">
+            <h3>// INTERESTS / 兴趣爱好</h3>
+            <div class="skill"><div class="skill-head"><span>听音乐 / Music</span><span class="pct">ON REPEAT</span></div><div class="skill-track"><div class="skill-fill" data-level="95"></div></div></div>
+            <div class="skill"><div class="skill-head"><span>看电影 / Movies</span><span class="pct">WEEKLY PICK</span></div><div class="skill-track"><div class="skill-fill" data-level="88"></div></div></div>
+            <div class="skill"><div class="skill-head"><span>旅游 / Travel</span><span class="pct">ON THE ROAD</span></div><div class="skill-track"><div class="skill-fill" data-level="82"></div></div></div>
+            <div class="skill"><div class="skill-head"><span>打游戏 / Gaming</span><span class="pct">无畏契约 · 燕云十六声</span></div><div class="skill-track"><div class="skill-fill" data-level="90"></div></div></div>
+          </div>
+
+          <div class="facts">
+            <div class="fact"><div class="num">05+</div><div class="lbl">Years creating</div></div>
+            <div class="fact"><div class="num">20+</div><div class="lbl">Projects shipped</div></div>
+            <div class="fact"><div class="num">&#8734;</div><div class="lbl">Ideas left</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <!-- ===== PAGE: projects ===== -->
+    <section class="page" id="p-projects" data-page="projects">
+<section class="section">
+      <div class="container">
+        <p class="eyebrow reveal">THE COLLECTION / 作品档案</p>
+        <h2 class="section-title reveal">PROJECTS</h2>
+        <p class="section-desc reveal">每一个项目都是一扇传送门。以下是从颠倒世界打捞出来的精选作品。</p>
+
+        <div class="work-grid">
+          <a href="#p-food" class="work-card work-card-food reveal" title="打开我的爱吃美食清单">
+            <span class="idx">EXPERIMENT 001</span>
+            <span class="food-visual" aria-hidden="true">
+              <span class="food-steam steam-1"></span>
+              <span class="food-steam steam-2"></span>
+              <span class="food-steam steam-3"></span>
+              <svg class="food-bowl" viewBox="0 0 160 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 24 H144" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M16 24 C16 58 44 76 80 76 C116 76 144 58 144 24" stroke="currentColor" stroke-width="3"/>
+                <path d="M64 81 H96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <span class="food-label">MIDNIGHT DINER &nbsp;·&nbsp; ALWAYS OPEN</span>
+            </span>
+            <h3>深夜食堂</h3>
+            <p>把喜欢的味道都记下来——深夜的一碗热汤、街角刚出炉的小吃、旅途中偶然撞见的好味道。吃好喝好，才有力气闯进颠倒世界。</p>
+            <div class="work-tags"><span class="tag">Food</span><span class="tag">Comfort</span><span class="tag">Night</span></div>
+            <span class="work-link food-open">OPEN MENU &#8594;</span>
+            <span class="corner"></span>
+          </a>
+
+          <a href="#p-footprint" class="work-card work-card-map reveal" title="打开我的足迹地图">
+            <span class="idx">EXPERIMENT 002</span>
+            <h3>足迹地图</h3>
+            <p>洛阳、开封、许昌、徐州——点亮去过的每一座城市，把旅行的记忆串成一条自己的路线。</p>
+            <div class="work-tags"><span class="tag">Travel</span><span class="tag">Map</span><span class="tag">Memory</span></div>
+            <span class="corner"></span>
+            <span class="work-link map-open">OPEN MAP &#8594;</span>
+          </a>
+
+          <a href="#p-games" class="work-card work-card-game reveal" title="打开我的玩家频道">
+            <span class="idx">EXPERIMENT 003</span>
+            <span class="game-visual" aria-hidden="true">
+              <span class="game-grid"></span>
+              <svg class="game-pad" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M52 40 H148 C168 40 178 52 180 70 L184 92 C186 104 174 112 165 105 L146 88 H54 L35 105 C26 112 14 104 16 92 L20 70 C22 52 32 40 52 40 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M58 62 V82 M48 72 H68" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="140" cy="64" r="5" fill="currentColor"/>
+                <circle cx="154" cy="78" r="5" fill="currentColor"/>
+              </svg>
+              <span class="game-scan"></span>
+              <span class="game-label">PLAYER ONE &nbsp;·&nbsp; ONLINE</span>
+            </span>
+            <h3>玩家频道</h3>
+            <p>霓虹亮起，组队上线。常在 <strong>无畏契约</strong> 与 <strong>燕云十六声</strong> 的世界里漫游——不为战绩，只为那一次并肩作战的开心。</p>
+            <div class="work-tags"><span class="tag">Gaming</span><span class="tag">VALORANT</span><span class="tag">燕云十六声</span></div>
+            <span class="work-link game-open">OPEN GAMES &#8594;</span>
+            <span class="corner"></span>
+          </a>
+
+          <a href="#p-playlist" class="work-card work-card-radio reveal" title="打开我的歌单">
+            <span class="idx">EXPERIMENT 004</span>
+            <h3>1 号 电台</h3>
+            <p>我的私藏歌单 · 6 首 心爱歌曲。点击打开完整歌单，调频到那个夏天。</p>
+            <div class="work-tags"><span class="tag">Mixtape</span><span class="tag">Retro</span><span class="tag">'80s</span></div>
+            <span class="work-link radio-open">OPEN MIXTAPE &#8594;</span>
+            <span class="corner"></span>
+          </a>
+
+          <a href="#p-powers" class="work-card work-card-powers reveal" title="打开我的超能力档案">
+            <span class="idx">EXPERIMENT 005</span>
+            <h3>我的超能力</h3>
+            <p>用霍金斯实验室的方式，记录我的三项"超能力"。点击打开完整档案。</p>
+            <div class="work-tags"><span class="tag">FOCUS</span><span class="tag">IMAGINATION</span><span class="tag">NIGHT OWL</span></div>
+            <span class="work-link powers-open">OPEN FILE &#8594;</span>
+            <span class="corner"></span>
+          </a>
+
+          <a href="#p-movies" class="work-card work-card-movie reveal" title="打开我的片单">
+            <span class="idx">EXPERIMENT 006</span>
+            <span class="movie-visual" aria-hidden="true">
+              <span class="movie-beam"></span>
+              <svg class="film-strip" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="24" y="34" width="152" height="52" rx="3" stroke="currentColor" stroke-width="3"/>
+                <rect x="32" y="40" width="9" height="7" fill="currentColor"/><rect x="50" y="40" width="9" height="7" fill="currentColor"/><rect x="68" y="40" width="9" height="7" fill="currentColor"/><rect x="86" y="40" width="9" height="7" fill="currentColor"/><rect x="104" y="40" width="9" height="7" fill="currentColor"/><rect x="122" y="40" width="9" height="7" fill="currentColor"/><rect x="140" y="40" width="9" height="7" fill="currentColor"/><rect x="158" y="40" width="9" height="7" fill="currentColor"/>
+                <rect x="32" y="73" width="9" height="7" fill="currentColor"/><rect x="50" y="73" width="9" height="7" fill="currentColor"/><rect x="68" y="73" width="9" height="7" fill="currentColor"/><rect x="86" y="73" width="9" height="7" fill="currentColor"/><rect x="104" y="73" width="9" height="7" fill="currentColor"/><rect x="122" y="73" width="9" height="7" fill="currentColor"/><rect x="140" y="73" width="9" height="7" fill="currentColor"/><rect x="158" y="73" width="9" height="7" fill="currentColor"/>
+                <rect x="44" y="54" width="34" height="17" stroke="currentColor" stroke-width="2"/><rect x="83" y="54" width="34" height="17" stroke="currentColor" stroke-width="2"/><rect x="122" y="54" width="34" height="17" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span class="movie-scan"></span>
+              <span class="movie-label">NOW SHOWING &nbsp;·&nbsp; TONIGHT</span>
+            </span>
+            <h3>电影传送门</h3>
+            <p>今晚看什么？《暮光之城系列》《寻梦环游记》《穿普拉达的女王》《欢迎来到龙餐馆》——点击打开我的私藏片单。</p>
+            <div class="work-tags"><span class="tag">Movie</span><span class="tag">Night</span><span class="tag">Watchlist</span></div>
+            <span class="corner"></span>
+            <span class="work-link movie-open">OPEN WATCHLIST &#8594;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <!-- ===== PAGE: timeline ===== -->
+    <section class="page" id="p-timeline" data-page="timeline">
+<section class="section">
+      <div class="container">
+        <p class="eyebrow reveal">THE CHRONICLE / 我的编年史</p>
+        <h2 class="section-title reveal">TIMELINE</h2>
+        <p class="section-desc reveal">一个人的兴趣地图：从耳边的歌、眼前的电影，到脚下的城市和碗里的热气。每一样，都是我的一部分。</p>
+
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <div class="tl-year">01</div>
+            <div class="tl-title">信号接收 / Tuning In</div>
+            <p class="tl-desc">在循环播放里长大。红豆、One Time、All Too Well……有些歌单曲循环一整个夏天，就成了记忆的坐标。</p>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-year">02</div>
+            <div class="tl-title">光影入坑 / First Frame</div>
+            <p class="tl-desc">从《暮光之城》到《寻梦环游记》，灯光暗下来的那两小时，是通往别人的世界的传送门。</p>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-year">03</div>
+            <div class="tl-title">足迹点亮 / Mapping the Route</div>
+            <p class="tl-desc">洛阳的石窟、开封的铁花、许昌的城门、徐州的烟火——把走过的城市一个个点亮在地图上。</p>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-year">04</div>
+            <div class="tl-title">组队上线 / Player One</div>
+            <p class="tl-desc">无畏契约和燕云十六声里，输赢其实是次要的，重要的是那句"开黑吗"和并肩作战的开心。</p>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-year">05</div>
+            <div class="tl-title">深夜食堂 / Midnight Diner</div>
+            <p class="tl-desc">蛋炒饭、火锅、麻辣烫、红油馄饨……深夜的胃总是格外诚实，好吃就是最高真理。</p>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-year">NOW</div>
+            <div class="tl-title">故事继续 / To Be Continued</div>
+            <p class="tl-desc">这里是"一颗平平无奇的红豆"的小小世界。信号仍在接收，下一扇传送门会在哪里打开？</p>
+          </div>
+        </div>
+
+        <div class="quote reveal">
+          "Friends don't lie."
+          <span class="who">— 怪奇物语 · 颠扑不破的真理</span>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <!-- ===== PAGE: contact ===== -->
+    <section class="page" id="p-contact" data-page="contact">
+<section class="section">
+      <div class="container">
+        <p class="eyebrow reveal">OPEN A CHANNEL / 建立连接</p>
+        <h2 class="section-title reveal">CONTACT</h2>
+        <p class="section-desc reveal">捕捉到我的信号了？想聊聊项目、合作，或者只是打个招呼——用下面的任一频道联系我。</p>
+
+        <div class="portal-grid" style="margin-top:3rem;">
+          <a href="mailto:hello@example.com" class="portal-card reveal" data-num="01">
+            <span class="portal-icon">&#9993;</span>
+            <h3>电子邮件 / Email</h3>
+            <p>c17654773253@qq.com<br/></p>
+          </a>
+          <a href="#" class="portal-card reveal" data-num="02">
+            <span class="portal-icon">&#9679;</span>
+            <h3>GitHub</h3>
+            <p>github.com/yourname<br/>（替换成你的主页链接）</p>
+          </a>
+          <a href="#" class="portal-card reveal" data-num="03">
+            <span class="portal-icon">&#9678;</span>
+            <h3>社交媒体 / Social</h3>
+            <p>小红书<br/>928715492</p>
+          </a>
+          <a href="#p-home" class="portal-card reveal" data-num="04">
+            <span class="portal-icon">&#8617;</span>
+            <h3>返回入口 / Back</h3>
+            <p>回到首页，重新选择传送门。</p>
+          </a>
+        </div>
+
+        <div class="quote reveal">
+          "Sometimes the truth is stranger than fiction."
+          <span class="who">— 而最好的故事，往往从一条消息开始</span>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <!-- ===== PAGE: story ===== -->
+    <section class="page" id="p-story" data-page="story">
+<section class="section story-section">
+      <div class="container">
+
+        <!-- 内容提示：安抚性说明 -->
+        <aside class="content-note reveal">
+          <div class="note-icon" aria-hidden="true">&#9432;</div>
+          <div class="note-body">
+            <h3 class="note-title">先说一句 · 请放心浏览</h3>
+            <p>本站以《怪奇物语》为视觉主题，暗色调与红色霓虹只是对剧集风格的<strong>致敬</strong>，不代表内容恐怖。</p>
+            <p>整站以文字介绍与作品展示为主，<strong>没有惊吓画面、血腥镜头或恐怖音效</strong>；背景音乐也是温暖明亮的曲目。如果你没看过这部剧，把它当成一段关于友情与勇气的成长故事就好。</p>
+          </div>
+        </aside>
+
+        <p class="eyebrow reveal">THE STORY SO FAR / 前情提要</p>
+        <h2 class="section-title reveal">A SMALL TOWN<br />A BIG SECRET</h2>
+        <p class="section-desc reveal">一段发生在 1980 年代美国小镇的故事。先看懂它，再逛这个网站，会更有味道。</p>
+
+        <div class="story-timeline">
+
+          <div class="story-item reveal">
+            <span class="story-year">1983 · 霍金斯</span>
+            <div class="story-card">
+              <h3>一个安静的小镇</h3>
+              <p>印第安纳州，霍金斯。自行车、对讲机、深夜的地下室——一群普通孩子在这里长大。一切都和无数个夏天一样平常，直到有一天，一个男孩在放学路上神秘消失。</p>
+            </div>
+          </div>
+
+          <div class="story-item reveal">
+            <span class="story-year">四个朋友</span>
+            <div class="story-card">
+              <h3>不放弃的寻找</h3>
+              <p>失踪男孩的朋友们没有坐等大人给出答案。他们自己骑上车、拿起手电筒，循着蛛丝马迹一路寻找。就在此时，他们遇见了一个沉默寡言、却拥有不可思议力量的女孩——十一（Eleven）。</p>
+            </div>
+          </div>
+
+          <div class="story-item reveal">
+            <span class="story-year">颠倒世界</span>
+            <div class="story-card">
+              <h3>另一个世界的影子</h3>
+              <p>孩子们逐渐发现，小镇背后藏着一个名为"颠倒世界"的神秘空间，以及一间做着秘密实验的实验室。它听起来有些奇幻，但在故事里，它更多是"未知"与"孤独"的象征。</p>
+            </div>
+          </div>
+
+          <div class="story-item reveal">
+            <span class="story-year">真正的主角</span>
+            <div class="story-card">
+              <h3>友情，才是最强的超能力</h3>
+              <p>打动无数人的，从来不是那些奇幻元素，而是这群孩子愿意为彼此挺身而出。他们说过一句话，成了整部剧的灵魂——<em class="story-quote">"Friends don't lie."</em>（朋友，不说谎。）面对恐惧，他们选择并肩站在一起。</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="story-outro reveal">
+          <p class="outro-line">好奇心，是最强大的超能力。</p>
+          <p class="outro-sub">现在你已经有了这段前情提要。欢迎来到我的这个小小世界——这里存放作品、记录成长、分享有趣的念头。没有怪物，只有一个热爱创造的人。</p>
+          <a href="#p-home" class="outro-btn">进入网站 &#8594;</a>
+        </div>
+
+      </div>
+    </section>
+    </section>
+
+    <!-- ===== PAGE: playlist ===== -->
+    <section class="page" id="p-playlist" data-page="playlist">
+<section class="section playlist-section">
+      <div class="container">
+        <a href="#p-projects" class="back-link reveal">&#8592; 返回作品档案</a>
+        <p class="eyebrow reveal">1 号 RADIO / 私藏电台</p>
+        <h2 class="section-title reveal">MY MIXTAPE</h2>
+        <p class="section-desc reveal">调频 1983，一段循环过无数遍的私藏歌单。有些歌，一响起就能把人送回某个瞬间。</p>
+
+        <div class="mixtape reveal">
+          <div class="mixtape-head">
+            <div class="mixtape-brand">
+              <span class="mixtape-reel" aria-hidden="true">&#9835;</span>
+              <div>
+                <p class="mixtape-eyebrow">// SIDE A · FAVORITE TRACKS</p>
+                <h3 class="mixtape-title">我的歌单 <span>MIXTAPE '83</span></h3>
+              </div>
+            </div>
+            <div class="mixtape-meta">
+              <span>6 TRACKS</span>
+              <span>24:37</span>
+            </div>
+          </div>
+
+          <ol class="tracklist">
+            <li class="track">
+              <span class="track-num">01</span>
+              <span class="track-name">红豆</span>
+              <span class="track-artist">王菲</span>
+              <span class="track-time">4:27</span>
+            </li>
+            <li class="track">
+              <span class="track-num">02</span>
+              <span class="track-name">One Time</span>
+              <span class="track-artist">Justin Bieber</span>
+              <span class="track-time">3:35</span>
+            </li>
+            <li class="track">
+              <span class="track-num">03</span>
+              <span class="track-name">我</span>
+              <span class="track-artist">蔡依林</span>
+              <span class="track-time">3:42</span>
+            </li>
+            <li class="track">
+              <span class="track-num">04</span>
+              <span class="track-name">All Too Well</span>
+              <span class="track-artist">Taylor Swift</span>
+              <span class="track-time">5:29</span>
+            </li>
+            <li class="track">
+              <span class="track-num">05</span>
+              <span class="track-name">Enchanted</span>
+              <span class="track-artist">Taylor Swift</span>
+              <span class="track-time">4:20</span>
+            </li>
+            <li class="track">
+              <span class="track-num">06</span>
+              <span class="track-name">Blank Space</span>
+              <span class="track-artist">Taylor Swift</span>
+              <span class="track-time">3:21</span>
+            </li>
+          </ol>
+
+          <p class="mixtape-foot">&#9679; 一段美妙的音乐时段 &nbsp;·&nbsp; 仅记录歌名，不提供播放</p>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <!-- ===== PAGE: movies ===== -->
+    <section class="page" id="p-movies" data-page="movies">
+<section class="section playlist-section">
+      <div class="container">
+        <a href="#p-projects" class="back-link reveal">&#8592; 返回作品档案</a>
+        <p class="eyebrow reveal">MOVIE PORTAL / 电影传送门</p>
+        <h2 class="section-title reveal">TONIGHT'S PICKS</h2>
+        <p class="section-desc reveal">推开这扇门，随机掉落一部值得熬夜的电影。这几部，是反复重看也依然喜欢的。</p>
+
+        <div class="mixtape reveal">
+          <div class="mixtape-head">
+            <div class="mixtape-brand">
+              <span class="mixtape-reel film-reel" aria-hidden="true">&#127916;</span>
+              <div>
+                <p class="mixtape-eyebrow">// NOW SHOWING · WATCH LIST</p>
+                <h3 class="mixtape-title">我的片单 <span>WATCH LIST '83</span></h3>
+              </div>
+            </div>
+            <div class="mixtape-meta">
+              <span>4 FILMS</span>
+              <span>ON REPEAT</span>
+            </div>
+          </div>
+
+          <ol class="tracklist">
+            <li class="track">
+              <span class="track-num">01</span>
+              <span class="track-name">暮光之城系列</span>
+              <span class="track-artist">Twilight</span>
+              <span class="track-time">2008</span>
+            </li>
+            <li class="track">
+              <span class="track-num">02</span>
+              <span class="track-name">寻梦环游记</span>
+              <span class="track-artist">Coco</span>
+              <span class="track-time">2017</span>
+            </li>
+            <li class="track">
+              <span class="track-num">03</span>
+              <span class="track-name">穿普拉达的女王</span>
+              <span class="track-artist">The Devil Wears Prada</span>
+              <span class="track-time">2006</span>
+            </li>
+            <li class="track">
+              <span class="track-num">04</span>
+              <span class="track-name">欢迎来到龙餐馆</span>
+              <span class="track-artist">The Dragon Restaurant</span>
+              <span class="track-time">2024</span>
+            </li>
+          </ol>
+
+          <p class="mixtape-foot">&#9679; 一份私藏片单 &nbsp;·&nbsp; 仅记录片名，不提供播放</p>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <!-- ===== PAGE: footprint ===== -->
+    <section class="page" id="p-footprint" data-page="footprint">
+<section class="section footprint-section">
+      <div class="container">
+        <a href="#p-projects" class="back-link reveal">&#8592; 返回作品档案</a>
+        <p class="eyebrow reveal">FOOTPRINT MAP / 足迹地图</p>
+        <h2 class="section-title reveal">CITIES ON MY ROUTE</h2>
+        <p class="section-desc reveal">四座城，四段路。点亮去过的坐标，把旅途里的光影收进档案。点击任意城市，展开它的独家记忆。</p>
+
+        <div class="city-grid">
+          <details class="city-card reveal" style="--accent: var(--blood-bright);">
+            <summary class="city-summary">
+              <span class="city-photo">
+                <img src="assets/images/city-luoyang.jpg" alt="洛阳 · 龙门石窟" />
+                <span class="city-code">CITY 01</span>
+              </span>
+              <span class="city-body">
+                <span class="city-name">洛阳</span>
+                <span class="city-sub">LUOYANG &nbsp;·&nbsp; 石窟里的千年一瞬</span>
+                <span class="city-open">点击展开记忆 &#8595;</span>
+              </span>
+            </summary>
+            <div class="city-detail-body">
+              <p class="city-desc-inline">十三朝古都，石窟里的千年一瞬。把那天的光线与风，留在这张城市档案里。</p>
+              <p class="city-note-inline">一座城的故事，往往藏在一抬头就能看见的细节里。</p>
+            </div>
+            <span class="corner"></span>
+          </details>
+
+          <details class="city-card reveal" style="--accent: #ffb04a;">
+            <summary class="city-summary">
+              <span class="city-photo">
+                <img src="assets/images/city-kaifeng.jpg" alt="开封 · 汴梁夜色" />
+                <span class="city-code">CITY 02</span>
+              </span>
+              <span class="city-body">
+                <span class="city-name">开封</span>
+                <span class="city-sub">KAIFENG &nbsp;·&nbsp; 汴梁夜色与漫天铁花</span>
+                <span class="city-open">点击展开记忆 &#8595;</span>
+              </span>
+            </summary>
+            <div class="city-detail-body">
+              <p class="city-desc-inline">汴梁夜色，虹桥码头上一场漫天铁花。热气腾腾的人间烟火，都在这张照片里。</p>
+              <p class="city-note-inline">有些夜晚不需要滤镜，灯火自己就会发亮。</p>
+            </div>
+            <span class="corner"></span>
+          </details>
+
+          <details class="city-card reveal" style="--accent: var(--ice);">
+            <summary class="city-summary">
+              <span class="city-photo">
+                <img src="assets/images/city-xuchang.jpg" alt="许昌 · 城门灯影" />
+                <span class="city-code">CITY 03</span>
+              </span>
+              <span class="city-body">
+                <span class="city-name">许昌</span>
+                <span class="city-sub">XUCHANG &nbsp;·&nbsp; 城门灯影里的旧时光</span>
+                <span class="city-open">点击展开记忆 &#8595;</span>
+              </span>
+            </summary>
+            <div class="city-detail-body">
+              <p class="city-desc-inline">城门灯影里的旧时光，砖石与屋檐藏着一座城的性格。慢慢走，才看得见。</p>
+              <p class="city-note-inline">路过的城门，也是旅途的坐标之一。</p>
+            </div>
+            <span class="corner"></span>
+          </details>
+
+          <details class="city-card reveal" style="--accent: #c084fc;">
+            <summary class="city-summary">
+              <span class="city-photo">
+                <img src="assets/images/city-xuzhou.jpg" alt="徐州 · 城市街巷" />
+                <span class="city-code">CITY 04</span>
+              </span>
+              <span class="city-body">
+                <span class="city-name">徐州</span>
+                <span class="city-sub">XUZHOU &nbsp;·&nbsp; 街头巷尾的汉韵烟火</span>
+                <span class="city-open">点击展开记忆 &#8595;</span>
+              </span>
+            </summary>
+            <div class="city-detail-body">
+              <p class="city-desc-inline">街头巷尾的汉韵烟火，一面写着城市名字的墙，也能成为旅途的纪念品。</p>
+              <p class="city-note-inline">走到这里，这条路线暂时画上句点。</p>
+            </div>
+            <span class="corner"></span>
+          </details>
+        </div>
+
+        <p class="footprint-foot reveal">&#9679; 四个坐标已点亮 &nbsp;·&nbsp; 未完待续</p>
+      </div>
+    </section>
+    </section>
+
+    <!-- ===== PAGE: games ===== -->
+    <section class="page" id="p-games" data-page="games">
+<section class="section footprint-section">
+      <div class="container">
+        <a href="#p-projects" class="back-link reveal">&#8592; 返回作品档案</a>
+        <p class="eyebrow reveal">PLAYER CHANNEL / 玩家频道</p>
+        <h2 class="section-title reveal">GAME ON</h2>
+        <p class="section-desc reveal">霓虹亮起，组队上线。这两款游戏占据了我不少夜晚——不为战绩，只为那一次并肩作战的开心。</p>
+
+        <div class="city-grid">
+          <article class="city-card reveal" style="--accent: var(--blood-bright);">
+            <span class="city-photo">
+              <img src="assets/images/game-valorant.jpg" alt="无畏契约 · VALORANT" />
+              <span class="city-code">GAME 01</span>
+            </span>
+            <span class="city-body">
+              <span class="city-name">无畏契约</span>
+              <span class="city-sub">VALORANT &nbsp;·&nbsp; 战术与枪法的较量</span>
+              <span class="city-desc-inline">每一次精准的瞄准，都是和队友默契的配合。</span>
+            </span>
+            <span class="corner"></span>
+          </article>
+
+          <article class="city-card reveal" style="--accent: #d9c9a3;">
+            <span class="city-photo">
+              <img src="assets/images/game-yanyun.jpg" alt="燕云十六声" />
+              <span class="city-code">GAME 02</span>
+            </span>
+            <span class="city-body">
+              <span class="city-name">燕云十六声</span>
+              <span class="city-sub">WHERE WINDS MEET &nbsp;·&nbsp; 刀光剑影里的江湖</span>
+              <span class="city-desc-inline">在开放世界里漫游，看尽山河与烟火。</span>
+            </span>
+            <span class="corner"></span>
+          </article>
+        </div>
+
+        <p class="footprint-foot reveal">&#9679; PLAYER ONE &nbsp;·&nbsp; ONLINE</p>
+      </div>
+    </section>
+    </section>
+
+    <!-- ===== PAGE: food ===== -->
+    <section class="page" id="p-food" data-page="food">
+<section class="section playlist-section">
+      <div class="container">
+        <a href="#p-projects" class="back-link reveal">&#8592; 返回作品档案</a>
+        <p class="eyebrow reveal">MIDNIGHT DINER / 深夜食堂</p>
+        <h2 class="section-title reveal">TASTE LOG</h2>
+
+        <div class="mixtape reveal">
+          <div class="mixtape-head">
+            <div class="mixtape-brand">
+              <span class="mixtape-reel" aria-hidden="true">&#127858;</span>
+              <div>
+                <p class="mixtape-eyebrow">// ALWAYS HUNGRY · TASTE LOG</p>
+                <h3 class="mixtape-title">深夜食堂 <span>TASTE ALBUM '83</span></h3>
+              </div>
+            </div>
+            <div class="mixtape-meta">
+              <span>5 SHOTS</span>
+              <span>ON THE TABLE</span>
+            </div>
+          </div>
+
+          <div class="food-gallery">
+            <figure class="food-shot"><img src="assets/images/food-01.jpg" alt="美食照片 1" loading="lazy" /></figure>
+            <figure class="food-shot"><img src="assets/images/food-02.jpg" alt="美食照片 2" loading="lazy" /></figure>
+            <figure class="food-shot"><img src="assets/images/food-03.jpg" alt="美食照片 3" loading="lazy" /></figure>
+            <figure class="food-shot"><img src="assets/images/food-04.jpg" alt="美食照片 4" loading="lazy" /></figure>
+            <figure class="food-shot"><img src="assets/images/food-05.jpg" alt="美食照片 5" loading="lazy" /></figure>
+            <figure class="food-shot"><img src="assets/images/food-06.jpg" alt="美食照片 6" loading="lazy" /></figure>
+          </div>
+
+          <p class="mixtape-foot">&#9679; 一份私藏相册 &nbsp;·&nbsp; 想吃就吃，快乐最重要</p>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <!-- ===== PAGE: powers ===== -->
+    <section class="page" id="p-powers" data-page="powers">
+<section class="section powers-section">
+      <div class="container">
+        <a href="#p-projects" class="back-link reveal">&#8592; 返回作品档案</a>
+        <p class="eyebrow reveal">THE FILES / 我的超能力档案</p>
+        <h2 class="section-title reveal">MY SUPER POWERS</h2>
+        <p class="section-desc reveal">如果每个人都有超能力，那我的大概是这些。用霍金斯实验室的方式记录下来——认真中带点玩笑，玩笑里有几分真实。</p>
+
+        <div class="power-grid">
+
+          <!-- 专注力 -->
+          <article class="power-card reveal" style="--accent: var(--blood-bright);">
+            <div class="power-top">
+              <span class="power-status"><span class="signal-dot"></span> ACTIVE</span>
+            </div>
+            <h3 class="power-name">专注力</h3>
+            <p class="power-alias">DEEP FOCUS &nbsp;·&nbsp; 进入心流</p>
+            <p class="power-desc">一旦投入喜欢的事——打游戏、看电影、写代码——周围的一切自动静音。能连续数小时保持专注，直到肚子饿了才回到现实。</p>
+            <div class="power-meters">
+              <div class="power-meter"><div class="pm-head"><span>深度专注 DEEP FOCUS</span><span>95</span></div><div class="pm-track"><div class="pm-fill" data-level="95"></div></div></div>
+              <div class="power-meter"><div class="pm-head"><span>秒切心流 FLOW STATE</span><span>88</span></div><div class="pm-track"><div class="pm-fill" data-level="88"></div></div></div>
+              <div class="power-meter"><div class="pm-head"><span>抗干扰 IMMUNE TO NOISE</span><span>82</span></div><div class="pm-track"><div class="pm-fill" data-level="82"></div></div></div>
+              <div class="power-meter"><div class="pm-head"><span>按时收工 SELF CONTROL</span><span>60</span></div><div class="pm-track"><div class="pm-fill" data-level="60"></div></div></div>
+            </div>
+            <p class="power-quote">"再玩一局就睡（真的）"</p>
+            <span class="corner"></span>
+          </article>
+
+          <!-- 脑补力 -->
+          <article class="power-card reveal" style="--accent: #c084fc;">
+            <div class="power-top">
+              <span class="power-status"><span class="signal-dot"></span> ACTIVE</span>
+            </div>
+            <h3 class="power-name">脑补力</h3>
+            <p class="power-alias">IMAGINATION &nbsp;·&nbsp; 脑内小剧场</p>
+            <p class="power-desc">看电影时自动补全剧情，听歌时自动脑补画面，朋友话说到一半就能猜到结局。别人眼里的普通场景，在我脑子里已经演完一整季。</p>
+            <div class="power-meters">
+              <div class="power-meter"><div class="pm-head"><span>脑内剧场 MIND THEATER</span><span>92</span></div><div class="pm-track"><div class="pm-fill" data-level="92"></div></div></div>
+              <div class="power-meter"><div class="pm-head"><span>共情雷达 EMPATHY</span><span>88</span></div><div class="pm-track"><div class="pm-fill" data-level="88"></div></div></div>
+              <div class="power-meter"><div class="pm-head"><span>剧情预测 PLOT PREDICT</span><span>80</span></div><div class="pm-track"><div class="pm-fill" data-level="80"></div></div></div>
+            </div>
+            <p class="power-quote">"我早就猜到了。"</p>
+            <span class="corner"></span>
+          </article>
+
+          <!-- 熬夜体质 -->
+          <article class="power-card reveal" style="--accent: var(--ice);">
+            <div class="power-top">
+              <span class="power-status">&#9679; NIGHT MODE</span>
+            </div>
+            <h3 class="power-name">熬夜体质</h3>
+            <p class="power-alias">NIGHT OWL &nbsp;·&nbsp; 越夜越清醒</p>
+            <p class="power-desc">白天困到睁不开眼，一到深夜反而精神抖擞。最强的超能力是"明明很困却还想再刷一会儿手机"，以及第二天靠意志力正常生活。</p>
+            <div class="power-meters">
+              <div class="power-meter"><div class="pm-head"><span>夜间清醒 NIGHT VISION</span><span>98</span></div><div class="pm-track"><div class="pm-fill" data-level="98"></div></div></div>
+              <div class="power-meter"><div class="pm-head"><span>拖延 PROCRASTINATION</span><span>90</span></div><div class="pm-track"><div class="pm-fill" data-level="90"></div></div></div>
+              <div class="power-meter"><div class="pm-head"><span>早起 MORNING MODE</span><span>25</span></div><div class="pm-track"><div class="pm-fill" data-level="25"></div></div></div>
+            </div>
+            <p class="power-quote">"再刷五分钟保证就睡。"</p>
+            <span class="corner"></span>
+          </article>
+
+        </div>
+
+        <p class="powers-foot reveal">&#9679; 能力数值纯属娱乐 &nbsp;·&nbsp; 但每一条都很真实</p>
+      </div>
+    </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#p-home" class="logo">STRANGER</a>
+      <p>&copy; 2026 &nbsp;·&nbsp; THE UPSIDE DOWN &nbsp;·&nbsp; All rights reversed</p>
+      <p class="status"><span class="signal-dot"></span> SIGNAL ACTIVE</p>
+    </div>
+  </footer>
+
+  <button class="music-toggle" id="musicToggle" aria-label="开启背景音乐" title="点击开启背景音乐"><span class="music-icon">&#9834;</span></button>
+  <script src="assets/js/main.js?v=2"></script>
+  <script src="assets/js/spa.js"></script>
+</body>
+</html>
